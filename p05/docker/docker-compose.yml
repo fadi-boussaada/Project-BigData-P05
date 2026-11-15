@@ -1,0 +1,49 @@
+# P05 - Semaine 2 - Etape 1 : Hadoop (HDFS + YARN) pseudo-distribue
+# Usage (PowerShell, dans ce dossier) : docker compose up -d
+# Arret sans perte de donnees HDFS : docker compose stop   (PAS "down")
+x-hadoop: &hadoop
+  image: apache/hadoop:3.3.6
+  env_file: ./hadoop.env
+
+services:
+  namenode:
+    <<: *hadoop
+    hostname: namenode
+    command: ["hdfs", "namenode"]
+    ports:
+      - "9870:9870"        # interface web HDFS
+    environment:
+      ENSURE_NAMENODE_DIR: "/tmp/hadoop-hadoop/dfs/name"   # vrai repertoire du NameNode (utilisateur hadoop) : formate seulement au 1er demarrage
+      HADOOP_HEAPSIZE_MAX: "512m"
+    volumes:
+      - ../../data:/source:ro    # C:\P05-Amazon-Reviews\data  (lecture seule, vu comme /source)
+      - ..:/project              # C:\P05-Amazon-Reviews\p05
+
+  datanode:
+    <<: *hadoop
+    hostname: datanode
+    command: ["hdfs", "datanode"]
+    environment:
+      HADOOP_HEAPSIZE_MAX: "384m"
+    depends_on:
+      - namenode
+
+  resourcemanager:
+    <<: *hadoop
+    hostname: resourcemanager
+    command: ["yarn", "resourcemanager"]
+    ports:
+      - "8088:8088"        # interface web YARN
+    environment:
+      HADOOP_HEAPSIZE_MAX: "384m"
+    depends_on:
+      - namenode
+
+  nodemanager:
+    <<: *hadoop
+    hostname: nodemanager
+    command: ["yarn", "nodemanager"]
+    environment:
+      HADOOP_HEAPSIZE_MAX: "384m"
+    depends_on:
+      - resourcemanager

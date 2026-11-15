@@ -18,6 +18,12 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Large datasets (adjust to your project)
-Appliances.jsonl
-Appliances.jsonl.gz
+# Large datasets: never versioned (only the manifests are kept)
+**/data/source/*
+!**/data/source/MANIFEST_download.json
+**/data/extracted/
+**/data/raw/
+**/data/samples/*
+!**/data/samples/*.manifest.json
+**/data/silver/**/*.tsv
+**/data/silver/**/rejects.jsonl

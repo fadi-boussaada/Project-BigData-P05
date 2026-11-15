@@ -33,6 +33,7 @@ def main():
     ap.add_argument("path")
     ap.add_argument("--out", default="reports/audit_schema.json")
     ap.add_argument("--max-lines", type=int, default=0)
+    ap.add_argument("--min-reviews", type=int, default=20, help="seuil d'avis par produit (cdc 6.3)")
     a = ap.parse_args()
 
     n = 0
@@ -42,7 +43,7 @@ def main():
     ratings = collections.Counter()
     verified = collections.Counter()
     units = collections.Counter()
-    products = set()
+    prod_count = collections.Counter()
     seen = set(); dup = 0
     ts_valid = []
     text_len = []
@@ -89,7 +90,7 @@ def main():
                 rejects["text_vide_(titre_seul)_info"] += 0  # info, pas un rejet
             if bad: continue
 
-            products.add(pa)
+            prod_count[pa] += 1
             text_len.append(len(txt))
             verified[str(r.get("verified_purchase"))] += 1
             if isinstance(r.get("helpful_vote"), (int, float)) and r["helpful_vote"] < 0: helpful_neg += 1
@@ -109,10 +110,27 @@ def main():
         "ratings_distribution": {str(k): v for k, v in sorted(ratings.items())},
         "verified_purchase": dict(verified),
         "timestamp_unit_counts": dict(units),
-        "distinct_parent_asin_valid": len(products),
+        "distinct_parent_asin_valid": len(prod_count),
         "duplicates_by_candidate_key": dup,
         "helpful_vote_negative": helpful_neg,
     }
+    if prod_count:
+        cnts = sorted(prod_count.values())
+        n_p = len(cnts)
+        ge = [c for c in cnts if c >= a.min_reviews]
+        report["reviews_per_product"] = {
+            "mean": round(sum(cnts) / n_p, 2), "min": cnts[0],
+            "median": statistics.median(cnts),
+            "p90": cnts[min(n_p - 1, int(0.9 * n_p))],
+            "p99": cnts[min(n_p - 1, int(0.99 * n_p))],
+            "max": cnts[-1],
+            "threshold": a.min_reviews,
+            "products_at_or_above_threshold": len(ge),
+            "products_below_threshold": n_p - len(ge),
+            "pct_products_at_or_above": round(100 * len(ge) / n_p, 2),
+            "pct_reviews_in_products_at_or_above": round(100 * sum(ge) / sum(cnts), 2),
+            "products_with_1_review": sum(1 for c in cnts if c == 1),
+        }
     if ts_valid:
         mn, mx = min(ts_valid), max(ts_valid)
         report["date_range_utc"] = {"min": to_dt(*mn).isoformat(), "max": to_dt(*mx).isoformat(),
@@ -129,10 +147,14 @@ def main():
         json.dump(report, f, indent=2, ensure_ascii=False)
 
     print(f"Lignes lues      : {n}")
-    print(f"Avis valides (~) : {valid}  | produits distincts : {len(products)}")
+    print(f"Avis valides (~) : {valid}  | produits distincts : {len(prod_count)}")
     print(f"Rejets           : {dict(rejects) or 'aucun'}")
     print(f"Unite timestamp  : {dict(units)}")
     if "date_range_utc" in report: print(f"Plage de dates   : {report['date_range_utc']['min']} -> {report['date_range_utc']['max']}")
+    if "reviews_per_product" in report:
+        r = report["reviews_per_product"]
+        print(f"Avis/produit     : moy {r['mean']} | min {r['min']} | median {r['median']} | p90 {r['p90']} | max {r['max']}")
+        print(f"Produits >= {r['threshold']} avis : {r['products_at_or_above_threshold']} ({r['pct_products_at_or_above']} %), couvrant {r['pct_reviews_in_products_at_or_above']} % des avis")
     print(f"Doublons (cle)   : {dup}")
     print(f"Rapport complet  : {a.out}")
 

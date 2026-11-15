@@ -1,0 +1,73 @@
+{
+  "run_id": "L2",
+  "script": "05_prepare_silver.py",
+  "script_version": "0.1",
+  "created_utc": "2026-11-15T13:45:38+00:00",
+  "input": {
+    "path": "data\\samples\\val_10pct.jsonl.gz",
+    "sha256": "4c136ed8318af8be5695b11c13c32f9ed9aad495088d0b5cd58ac004135ca43c",
+    "max_lines": null
+  },
+  "params_file": "C:\\P05-Amazon-Reviews\\p05\\config\\prep_params.json",
+  "params_sha256": "a716f3307e9febb0a3373de2dafb0278be82ec0cfe7d9b6bd201675185334d4b",
+  "params": {
+    "version": "v0.1",
+    "description": "Regles de preparation P05 (silver). Toute modification impose de regenerer les sorties.",
+    "text_fields": [
+      "title",
+      "text"
+    ],
+    "keep_words": [
+      "no",
+      "not"
+    ],
+    "min_token_len": 3,
+    "token_regex": "[a-z]+",
+    "negation_special_cases": {
+      "can't": "can not",
+      "cannot": "can not",
+      "won't": "will not",
+      "shan't": "shall not",
+      "ain't": "is not"
+    },
+    "timestamp_unit": "ms",
+    "min_valid_timestamp": 100000000000,
+    "max_valid_timestamp": 4100000000000,
+    "rating_min": 1,
+    "rating_max": 5
+  },
+  "stopwords_file": "C:\\P05-Amazon-Reviews\\p05\\config\\stopwords_en.txt",
+  "stopwords_sha256": "b1d1f6ddfc5b051eeceae6a7f5924d4c32cfd7720f81a2d6136c3b20cec619fe",
+  "stopwords_count": 150,
+  "counts": {
+    "lines_read": 207351,
+    "rejected_total": 0,
+    "rejected_by_reason": {},
+    "valid_before_dedup": 207351,
+    "duplicates_removed": 2304,
+    "key_collisions": 0,
+    "reviews_kept": 205047,
+    "reviews_with_tokens": 204741,
+    "reviews_without_tokens": 306,
+    "tokens_total": 3960757,
+    "products_in_ratings": 9431,
+    "N_products_with_tokens": 9424
+  },
+  "outputs": {
+    "tokens.tsv": {
+      "path": "data\\silver\\L2\\tokens.tsv",
+      "bytes": 34844544,
+      "sha256": "cf12e5b5eabec445b0f57823bfd81cff8c2feaa41656547aabff13a00a82b7ce"
+    },
+    "ratings.tsv": {
+      "path": "data\\silver\\L2\\ratings.tsv",
+      "bytes": 11482632,
+      "sha256": "658c32ee875639a287b8b26505b3146237d9d1e40d6ee980dd4bd74537fe68fa"
+    },
+    "rejects.jsonl": {
+      "path": "data\\silver\\L2\\rejects.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
