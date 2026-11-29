@@ -20,14 +20,21 @@ WHERE rn <= CAST('${K}' AS INT)
 ORDER BY parent_asin, rn;
 
 -- Q2 columns after the marker: parent_asin, month, product_review_count,
--- product_rating_avg, global_review_count, global_rating_avg, low_volume.
+-- product_rating_avg, product_low_volume, global_review_count, global_rating_avg,
+-- global_low_volume. The default product has the most reviews (ASIN breaks ties).
 -- Months come from observed global MR3 rows only: no global-review month is zero-filled.
--- For an observed global month with no review for the selected product, the two product
--- fields are NULL; low_volume only flags the month and does not filter it out.
-WITH selected_product AS (
-  SELECT COALESCE(NULLIF('${PRODUCT_ID}', ''), MIN(parent_asin)) AS parent_asin
+-- Product count/average/flag are NULL where the selected product has no row for that month.
+-- Both low-volume flags only label months; they do not filter months out.
+WITH ranked_products AS (
+  SELECT parent_asin,
+         ROW_NUMBER() OVER (ORDER BY SUM(review_count) DESC, parent_asin ASC) AS rn
   FROM p05.gold.product_month_metrics
   WHERE run_id = '${RUN}'
+  GROUP BY parent_asin
+), selected_product AS (
+  SELECT COALESCE(NULLIF('${PRODUCT_ID}', ''),
+                  MAX(CASE WHEN rn = 1 THEN parent_asin END)) AS parent_asin
+  FROM ranked_products
 ), global_month AS (
   SELECT month, SUM(review_count) AS global_review_count,
          CAST(SUM(rating_sum) / SUM(review_count) AS DECIMAL(9,6)) AS global_rating_avg
@@ -43,6 +50,9 @@ WITH selected_product AS (
 SELECT concat_ws('|', 'Q2', p.parent_asin, g.month,
                  COALESCE(CAST(pm.review_count AS STRING), 'NULL'),
                  COALESCE(CAST(pm.rating_avg AS STRING), 'NULL'),
+                 CASE WHEN pm.review_count IS NULL THEN 'NULL'
+                      WHEN pm.review_count < CAST('${LOW_VOLUME_THRESHOLD}' AS BIGINT) THEN 'true'
+                      ELSE 'false' END,
                  CAST(g.global_review_count AS STRING), CAST(g.global_rating_avg AS STRING),
                  CASE WHEN g.global_review_count < CAST('${LOW_VOLUME_THRESHOLD}' AS BIGINT) THEN 'true' ELSE 'false' END) AS result
 FROM global_month g

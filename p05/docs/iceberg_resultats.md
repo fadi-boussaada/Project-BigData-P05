@@ -30,7 +30,7 @@ Pour les quatre runs, la somme `review_count` correspond à `reviews_kept`, le n
 ## 3. Requêtes
 
 - **Q1** classe les termes MapReduce par produit (`tfidf` décroissant, terme croissant), avec le seuil de 20 avis comme filtre d'affichage.
-- **Q2** retourne la série mensuelle d'un produit avec le volume et la moyenne globaux. Après le marqueur, les colonnes sont `parent_asin, month, product_review_count, product_rating_avg, global_review_count, global_rating_avg, low_volume`. Les deux `NULL` de `Q2|0967805929|2000-10|NULL|NULL|1|4.000000|true` sont les champs du produit sélectionné : il n'a aucun avis en 2000-10. Le mois global contient un avis, de moyenne 4.000000. `low_volume` signale le faible volume sans retirer le mois. Les mois sans avis global sont absents, jamais complétés par des zéros.
+- **Q2** retourne la série mensuelle du produit le plus évalué par défaut (un identifiant explicite peut le remplacer), avec les volumes produit et globaux. Après le marqueur, les colonnes sont `parent_asin, month, product_review_count, product_rating_avg, product_low_volume, global_review_count, global_rating_avg, global_low_volume`. Les deux indicateurs de faible volume utilisent le seuil fourni. Les champs du produit sont `NULL` quand aucun avis du produit n’existe ce mois-là; les mois sans avis global sont absents et jamais complétés par des zéros.
 - **Q3** retourne les parts des classes de notes des 20 produits les plus évalués.
 - **Q4** expose les snapshots et l'historique Iceberg.
 
@@ -42,8 +42,8 @@ Premières lignes FULL (identifiants de produits uniquement) :
 Q1|0967805929|1|spiritual|41|3|94265|47.454271|137
 Q1|0967805929|2|healing|70|22|94265|43.658986|137
 Q1|0967805929|3|healed|44|19|94265|40.465363|137
-Q2|0967805929|2000-10|NULL|NULL|1|4.000000|true
-Q2|0967805929|2002-11|NULL|NULL|1|5.000000|true
+Q2|B0B3DB5HTC|2000-10|NULL|NULL|NULL|1|4.000000|true
+Q2|B0B3DB5HTC|2002-11|NULL|NULL|NULL|1|5.000000|true
 Q3|B0B3DB5HTC|11906|0.017470|0.006971|0.975559
 Q3|B07RNJY499|11483|0.170078|0.049900|0.780023
 Q4S|p05.gold.product_terms|4002466502643022646|append|2026-11-29 15:22:19.662

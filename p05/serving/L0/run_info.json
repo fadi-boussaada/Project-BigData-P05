@@ -1,0 +1,18 @@
+{
+  "run_id": "L0",
+  "n_products": 3,
+  "reviews_kept": 12,
+  "reviews_with_tokens": 12,
+  "tokens_total": 72,
+  "date_range": {
+    "first_month": "2023-01",
+    "last_month": "2023-04"
+  },
+  "source_tables": [
+    "p05.silver.review_ratings",
+    "p05.silver.review_tokens",
+    "p05.gold.product_terms",
+    "p05.gold.product_month_metrics"
+  ],
+  "export_date": "2026-11-29"
+}

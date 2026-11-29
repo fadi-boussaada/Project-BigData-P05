@@ -33,7 +33,7 @@ def main():
     args = parser.parse_args()
     run = args.run
     if run == "L0":
-        params = {"K": 3, "MIN_REVIEWS": 1, "PRODUCT_ID": "TOY_A", "LOW_VOLUME_THRESHOLD": 5}
+        params = {"K": 3, "MIN_REVIEWS": 1, "PRODUCT_ID": "", "LOW_VOLUME_THRESHOLD": 5}
     else:
         params = {"K": 10, "MIN_REVIEWS": 20, "PRODUCT_ID": "", "LOW_VOLUME_THRESHOLD": 5}
     result, _, log_path = run_sql("30_queries.sql", {"RUN": run, **params}, f"queries_{run}")

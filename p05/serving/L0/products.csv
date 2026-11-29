@@ -1,0 +1,4 @@
+parent_asin,review_count,month_count,first_month,last_month,rating_avg,low_share,neutral_share,high_share
+TOY_A,4,3,2023-01,2023-03,3.500000,0.250000,0.250000,0.500000
+TOY_B,3,2,2023-01,2023-02,2.333333,0.666667,0.000000,0.333333
+TOY_C,5,4,2023-01,2023-04,4.200000,0.000000,0.200000,0.800000

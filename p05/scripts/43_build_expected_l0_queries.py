@@ -52,15 +52,17 @@ def main():
                             f"{tfidf:.6f}", str(product_reviews[product])])
 
     q2_rows = []
-    product_id = "TOY_A"
+    product_id = min(product_reviews, key=lambda product: (-product_reviews[product], product))
     for month in sorted(global_month):
         global_count, rating_sum = global_month[month]
         product_data = product_month.get((product_id, month))
         product_count = str(product_data[0]) if product_data else "NULL"
         product_avg = product_data[1] if product_data else "NULL"
         global_avg = six(Decimal(rating_sum) / Decimal(global_count))
+        product_low = ("NULL" if product_data is None else
+                       "true" if product_data[0] < 5 else "false")
         q2_rows.append([product_id, month, product_count, product_avg,
-                        str(global_count), f"{global_avg:.6f}",
+                        product_low, str(global_count), f"{global_avg:.6f}",
                         "true" if global_count < 5 else "false"])
 
     expected_dir = ROOT / "tests" / "expected"
