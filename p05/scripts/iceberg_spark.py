@@ -3,6 +3,7 @@
 import argparse
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import time
@@ -67,6 +68,8 @@ def load_command(args):
         "REVIEWS_KEPT": args.reviews_kept,
         "TEXT_REVIEWS": args.reviews_with_tokens,
         "WORDS_TOTAL": args.tokens_total,
+        "SILVER_MANIFEST_SHA256": args.silver_manifest_sha256,
+        "PREP_PARAMS_SHA256": args.prep_params_sha256,
         "REPLACE": "replace" if args.replace else "no",
     }
     result, elapsed, log_path = run_sql("11_load_run.sql", variables,
@@ -76,19 +79,47 @@ def load_command(args):
     return result.returncode
 
 
+def backfill_run_log_command(args):
+    result, _, log_path = run_sql(
+        "13_backfill_run_log.sql",
+        {"RUN": args.run,
+         "SILVER_MANIFEST_SHA256": args.silver_manifest_sha256,
+         "PREP_PARAMS_SHA256": args.prep_params_sha256},
+        f"backfill_run_log_{args.run}")
+    print(f"RUN_LOG_BACKFILL_LOG={log_path}")
+    return result.returncode
+
+
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command", required=True)
     load = sub.add_parser("load")
-    load.add_argument("--run", required=True, choices=("L0", "L1", "L2", "FULL"))
+    load.add_argument("--run", required=True)
     load.add_argument("--n", required=True, type=int)
     load.add_argument("--reviews-kept", required=True, type=int)
     load.add_argument("--reviews-with-tokens", required=True, type=int)
     load.add_argument("--tokens-total", required=True, type=int)
+    load.add_argument("--silver-manifest-sha256", required=True)
+    load.add_argument("--prep-params-sha256", required=True)
     load.add_argument("--replace", action="store_true")
+    backfill = sub.add_parser("backfill-run-log")
+    backfill.add_argument("--run", required=True)
+    backfill.add_argument("--silver-manifest-sha256", required=True)
+    backfill.add_argument("--prep-params-sha256", required=True)
+    sub.add_parser("migrate-run-log-provenance")
     args = parser.parse_args()
-    if args.command == "load":
-        return load_command(args)
+    if args.command in ("load", "backfill-run-log"):
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", args.run):
+            parser.error("run must match [A-Za-z0-9][A-Za-z0-9_-]{0,63}")
+        for digest in (args.silver_manifest_sha256, args.prep_params_sha256):
+            if not re.fullmatch(r"[a-fA-F0-9]{64}", digest):
+                parser.error("manifest and preparation SHA-256 values must have 64 hex digits")
+        return load_command(args) if args.command == "load" else backfill_run_log_command(args)
+    if args.command == "migrate-run-log-provenance":
+        result, _, log_path = run_sql("12_migrate_run_log_provenance.sql", {},
+                                      "migrate_run_log_provenance")
+        print(f"RUN_LOG_MIGRATION_LOG={log_path}")
+        return result.returncode
     return 2
 
 

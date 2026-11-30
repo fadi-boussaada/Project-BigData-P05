@@ -15,6 +15,7 @@ if "%2"=="sans-combiner" (
 set "OUT=/p05/gold/mr3_product_month/%RUN%%SUFFIX%"
 set "EXPORT=%~dp0..\data\gold_check\mr3_%RUN%%SUFFIX%.tsv"
 set "LOG=%~dp0..\data\gold_check\mr3_%RUN%%SUFFIX%.log"
+if not exist "%~dp0..\data\gold_check" mkdir "%~dp0..\data\gold_check"
 rem Hadoop refuse d'ecraser une sortie existante. Pour la supprimer explicitement :
 rem docker compose -f "%DCF%" exec -T namenode hdfs dfs -rm -r /p05/gold/mr3_product_month/<RUN>
 docker compose -f "%DCF%" exec -T namenode hdfs dfs -mkdir -p /p05/gold/mr3_product_month || exit /b 1

@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -82,9 +83,11 @@ def human_size(size):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("run", choices=("L0", "L1", "L2", "FULL"))
+    parser.add_argument("run")
     parser.add_argument("replace", nargs="?", choices=("replace",))
     args = parser.parse_args()
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", args.run):
+        parser.error("run must match [A-Za-z0-9][A-Za-z0-9_-]{0,63}")
     run = args.run
     replace = args.replace == "replace"
     target = ROOT / "serving" / run

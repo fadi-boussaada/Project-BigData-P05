@@ -49,7 +49,7 @@ SELECT concat('CHECK|invariants|df_gt_n=', CAST((
   '|null_months=', CAST((SELECT COUNT(*) FROM p05.gold.product_month_metrics WHERE run_id = '${RUN}' AND
     (parent_asin IS NULL OR month IS NULL OR review_count IS NULL OR rating_sum IS NULL OR rating_avg IS NULL OR low_count IS NULL OR neutral_count IS NULL OR high_count IS NULL OR run_id IS NULL)) AS STRING),
   '|null_run_log=', CAST((SELECT COUNT(*) FROM p05.meta.run_log WHERE run_id = '${RUN}' AND
-    (run_id IS NULL OR loaded_at IS NULL OR n_products IS NULL OR reviews_kept IS NULL OR reviews_with_tokens IS NULL OR tokens_total IS NULL OR silver_path IS NULL OR mr2_path IS NULL OR mr3_path IS NULL)) AS STRING),
+    (run_id IS NULL OR loaded_at IS NULL OR n_products IS NULL OR reviews_kept IS NULL OR reviews_with_tokens IS NULL OR tokens_total IS NULL OR silver_path IS NULL OR mr2_path IS NULL OR mr3_path IS NULL OR silver_manifest_sha256 IS NULL OR prep_params_sha256 IS NULL)) AS STRING),
   '|bad_avg=', CAST((SELECT COUNT(*) FROM p05.gold.product_month_metrics WHERE run_id = '${RUN}' AND (rating_avg < 1 OR rating_avg > 5)) AS STRING),
   '|bad_classes=', CAST((SELECT COUNT(*) FROM p05.gold.product_month_metrics WHERE run_id = '${RUN}' AND (low_count + neutral_count + high_count != review_count)) AS STRING)) AS check_line;
 

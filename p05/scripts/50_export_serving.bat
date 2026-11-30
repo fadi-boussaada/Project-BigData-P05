@@ -6,8 +6,9 @@ if "%~1"=="" (
   exit /b 1
 )
 set "RUN=%~1"
-if /i not "%RUN%"=="L0" if /i not "%RUN%"=="L1" if /i not "%RUN%"=="L2" if /i not "%RUN%"=="FULL" (
-  echo RUN invalide. Valeurs acceptees : L0, L1, L2, FULL
+python -c "import re,sys; sys.exit(0 if re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}',sys.argv[1]) else 1)" "%RUN%"
+if errorlevel 1 (
+  echo RUN invalide. Utiliser 1 a 64 caracteres alphanumeriques, tirets ou underscores.
   exit /b 1
 )
 set "REPLACE="

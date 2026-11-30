@@ -2,6 +2,7 @@
 """Run the reproducible Iceberg queries and compare L0 Q1/Q2 to Python references."""
 import argparse
 from pathlib import Path
+import re
 import sys
 
 from iceberg_spark import ROOT, run_sql
@@ -29,9 +30,11 @@ def write_tsv(path, rows):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("run", choices=("L0", "L1", "L2", "FULL"))
+    parser.add_argument("run")
     args = parser.parse_args()
     run = args.run
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", run):
+        parser.error("run must match [A-Za-z0-9][A-Za-z0-9_-]{0,63}")
     if run == "L0":
         params = {"K": 3, "MIN_REVIEWS": 1, "PRODUCT_ID": "", "LOW_VOLUME_THRESHOLD": 5}
     else:

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify per-run Iceberg counts and invariants against HDFS and the manifest."""
 import argparse
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -39,11 +40,13 @@ def parse_markers(stdout):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("run", choices=("L0", "L1", "L2", "FULL"))
+    parser.add_argument("run")
     parser.add_argument("--negative-control", action="store_true",
                         help="intentionally add one to the expected review count")
     args = parser.parse_args()
     run = args.run
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", run):
+        parser.error("run must match [A-Za-z0-9][A-Za-z0-9_-]{0,63}")
     reviews_kept = manifest_value(run, "reviews_kept")
     if args.negative_control:
         reviews_kept += 1

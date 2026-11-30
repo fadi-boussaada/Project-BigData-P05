@@ -82,8 +82,12 @@ SELECT parent_asin, month, CAST(review_count_raw AS INT), CAST(rating_sum_raw AS
 FROM src_mr3;
 
 INSERT INTO p05.meta.run_log
+  (run_id, loaded_at, n_products, reviews_kept, reviews_with_tokens,
+   tokens_total, silver_path, mr2_path, mr3_path,
+   silver_manifest_sha256, prep_params_sha256)
 SELECT '${RUN}', current_timestamp(), CAST('${N}' AS INT),
        CAST('${REVIEWS_KEPT}' AS BIGINT), CAST('${TEXT_REVIEWS}' AS BIGINT),
        CAST('${WORDS_TOTAL}' AS BIGINT),
        '/p05/silver/${RUN}', '/p05/gold/mr2_tfidf/${RUN}',
-       '/p05/gold/mr3_product_month/${RUN}';
+       '/p05/gold/mr3_product_month/${RUN}',
+       '${SILVER_MANIFEST_SHA256}', '${PREP_PARAMS_SHA256}';

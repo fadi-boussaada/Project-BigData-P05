@@ -52,5 +52,7 @@ CREATE TABLE IF NOT EXISTS p05.meta.run_log (
   tokens_total BIGINT,
   silver_path STRING,
   mr2_path STRING,
-  mr3_path STRING
+  mr3_path STRING,
+  silver_manifest_sha256 STRING,
+  prep_params_sha256 STRING
 ) USING iceberg;

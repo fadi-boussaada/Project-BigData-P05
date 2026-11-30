@@ -10,13 +10,15 @@ Le catalogue Hadoop `p05` utilise l'entrepôt HDFS `hdfs://namenode:8020/p05/war
 | `p05.silver.review_tokens` | `review_key STRING, parent_asin STRING, tokens STRING, run_id STRING` | `run_id` |
 | `p05.gold.product_terms` | `parent_asin STRING, term STRING, tf_raw INT, df INT, n INT, tfidf DECIMAL(12,6), run_id STRING` | `run_id` |
 | `p05.gold.product_month_metrics` | `parent_asin STRING, month STRING, review_count INT, rating_sum INT, rating_avg DECIMAL(9,6), low_count INT, neutral_count INT, high_count INT, run_id STRING` | `run_id` |
-| `p05.meta.run_log` | `run_id STRING, loaded_at TIMESTAMP, n_products INT, reviews_kept BIGINT, reviews_with_tokens BIGINT, tokens_total BIGINT, silver_path STRING, mr2_path STRING, mr3_path STRING` | aucune |
+| `p05.meta.run_log` | `run_id STRING, loaded_at TIMESTAMP, n_products INT, reviews_kept BIGINT, reviews_with_tokens BIGINT, tokens_total BIGINT, silver_path STRING, mr2_path STRING, mr3_path STRING, silver_manifest_sha256 STRING, prep_params_sha256 STRING` | aucune |
 
 Les TSV sont lus par des vues CSV temporaires à schéma explicite, sans inférence de schéma. Les résultats MR2 et MR3 sont chargés tels quels; `n` vient du manifest. Les traitements distribués des fréquences, du TF-IDF et des statistiques mensuelles sont exécutés par les trois jobs Java MapReduce. Spark SQL sert uniquement à charger les résultats MapReduce dans Iceberg, à les contrôler et à les interroger.
 
 ## 2. Chargement et validation
 
 Le script `scripts/40_load_iceberg.bat <RUN>` lit les compteurs du manifest, vérifie la présence des sources HDFS et charge le run. Un `run_id` déjà présent est refusé; l'argument `replace` permet de supprimer ce run avant son rechargement. Les contrôles comparent les volumes Iceberg, les sources HDFS et le manifest; ils vérifient également les sommes, les valeurs nulles, `df <= n`, les moyennes et les classes. Pour L0, les sorties sont comparées ligne par ligne aux références MR2/MR3 dans les deux directions (`EXCEPT`).
+
+Le journal conserve aussi deux empreintes de provenance : `silver_manifest_sha256` est le SHA-256 du fichier `manifest.json` du run; `prep_params_sha256` reprend le champ `params_sha256` de ce manifeste. Les nouvelles installations créent ces colonnes dans `10_create_tables.sql`. Pour un entrepôt existant, la migration unique `python scripts/iceberg_spark.py migrate-run-log-provenance` exécute `ALTER TABLE ... ADD COLUMNS`; le backfill `backfill-run-log` met à jour uniquement la ligne `run_log` de chaque run. Les tables silver/gold ne sont pas rechargées. Le chargeur lit et renseigne ensuite ces deux valeurs pour chaque nouveau run. Le vérificateur compte une empreinte absente comme invariant invalide.
 
 | Run | `reviews_kept` attendu / obtenu | `reviews_with_tokens` attendu / obtenu | `product_terms` attendu / obtenu | `product_month_metrics` attendu / obtenu | Résultat |
 |---|---:|---:|---:|---:|---|
@@ -26,6 +28,8 @@ Le script `scripts/40_load_iceberg.bat <RUN>` lit les compteurs du manifest, vé
 | FULL | 2 105 948 / 2 105 948 | 2 102 875 / 2 102 875 | 12 411 730 / 12 411 730 | 723 301 / 723 301 | valide |
 
 Pour les quatre runs, la somme `review_count` correspond à `reviews_kept`, le nombre de produits distincts de `product_terms` correspond à `N_products_with_tokens`, et les compteurs des invariants sont tous nuls. L0 a zéro écart dans les deux sens pour les références MR2 et MR3.
+
+Après la migration et le backfill de `run_log` (une ligne modifiée pour chacun de L0, L1, L2 et FULL), `scripts/41_check_iceberg.py L0` et `FULL` ont été relancés sans recharger les tables; les deux ont terminé par `RESULTAT: ICEBERG VALIDE`, avec `null_run_log=0`.
 
 ## 3. Requêtes
 

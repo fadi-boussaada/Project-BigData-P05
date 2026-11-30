@@ -29,7 +29,7 @@ Les sorties avec et sans Combiner ont passé les mêmes contrôles. `BAD_LINES` 
 
 ## 3. Effet du Combiner
 
-Une exécution par configuration, sur le cluster pseudo-distribué (un NodeManager, YARN 2 048 Mo, map 512 Mo, reduce 1 024 Mo, un reducer). Les durées sont lues dans le journal (soumission → fin du job) et incluent le démarrage de YARN.
+Les compteurs de volume proviennent d'une exécution initiale par configuration, sur le cluster pseudo-distribué (un NodeManager, YARN 2 048 Mo, map 512 Mo, reduce 1 024 Mo, un reducer). Les durées sont lues dans le journal (soumission → fin du job) et incluent le démarrage de YARN.
 
 | Run | Reduce input records (sans → avec) | Réduction | Shuffle, octets (sans → avec) | Réduction | Spilled Records (sans → avec) | Durée (sans → avec ; L2/FULL : médiane de 3 exécutions) | CPU, ms (sans → avec ; L2/FULL : médiane de 3 exécutions) |
 |---|---|---:|---|---:|---|---|---|
@@ -39,7 +39,20 @@ Une exécution par configuration, sur le cluster pseudo-distribué (un NodeManag
 
 Lecture :
 
-- Le Combiner réduit le volume transféré au Reducer d'environ 60 % ; l'effet sur le temps (≈ −20 % sur L2 et FULL) est visible dès que les données dépassent quelques Mo, et nul sur L1 où le démarrage de YARN domine.
+- Le Combiner réduit le volume transféré au Reducer d'environ 60 % (`Reduce input records` et octets de shuffle) : c'est le résultat robuste. Sur la durée, les médianes de trois exécutions passent de 28 s à 25 s (L2) et de 153 s à 85 s (FULL), mais une même configuration a varié jusqu'à ×1,9 d'une exécution à l'autre : ces écarts indiquent une tendance, pas un gain mesuré avec précision. Sur L1, aucune différence : le démarrage de YARN domine.
 - Le taux de réduction diminue quand le volume croît : plusieurs maps et plusieurs spills produisent des cumuls partiels d'un même couple que seul le Reducer fusionne (pour FULL, 16,4 M enregistrements entrent au Reducer pour 12,4 M couples distincts).
 - Les compteurs `Combine input/output records` ne doivent pas servir de mesure sur FULL : le Combiner est appelé à chaque spill puis de nouveau à la fusion finale des spills, et les enregistrements sont comptés à chaque passage (63,3 M en entrée pour 40,1 M émis par le Mapper). La mesure fiable est `Reduce input records`.
-- Chaque configuration n'a été exécutée qu'une fois ; les durées sont indicatives.
+- L0 et L1 ont une exécution par configuration ; L2 et FULL sont présentés avec la médiane de trois exécutions par configuration.
+
+## 4. Mesure de skew avec deux reducers (FULL)
+
+Exécution unique avec `-D mapreduce.job.reduces=2` (arguments `-D` séparés), Combiner activé. Les lignes ont été comptées dans chaque part-file HDFS; la sortie temporaire a ensuite été supprimée.
+
+La référence à un reducer est la médiane FULL avec Combiner (85 s). L'essai à deux reducers a duré 108 s. Les compteurs sont ceux de cet essai unique; les lignes sont comptées par part-file.
+
+| Run | Durée écoulée (s) | Part-file | Lignes | Part des lignes |
+|---|---:|---|---:|---:|
+| FULL | 108 | `part-r-00000` | 6 207 425 | 50,01 % |
+| FULL | 108 | `part-r-00001` | 6 204 305 | 49,99 % |
+
+Le partitionneur par défaut `HashPartitioner` est conservé; aucun partitionneur personnalisé n'est ajouté. La répartition est équilibrée dans cette mesure à deux reducers. **Hypothèse** : avec une mémoire YARN de 2 048 Mo, un seul reducer environ peut s'exécuter à la fois, ce qui limite l'intérêt d'en lancer deux. Cette hypothèse et cette mesure ponctuelle ne permettent pas d'en déduire un gain de performance généralisable.

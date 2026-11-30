@@ -27,3 +27,32 @@ Thumbs.db
 !**/data/samples/*.manifest.json
 **/data/silver/**/*.tsv
 **/data/silver/**/rejects.jsonl
+**/data/gold_check/
+**/mr/**/target/
+p05/serving/*
+!p05/serving/L0/
+!p05/serving/L1/
+
+p05/logs/
+
+# Runtime run directories are closed by default. Only the four audited silver
+# manifests and the two committed sample inputs/manifests are versioned.
+/p05/data/silver/*
+!/p05/data/silver/L0/
+!/p05/data/silver/L1/
+!/p05/data/silver/L2/
+!/p05/data/silver/FULL/
+/p05/data/silver/L0/*
+/p05/data/silver/L1/*
+/p05/data/silver/L2/*
+/p05/data/silver/FULL/*
+!/p05/data/silver/L0/manifest.json
+!/p05/data/silver/L1/manifest.json
+!/p05/data/silver/L2/manifest.json
+!/p05/data/silver/FULL/manifest.json
+/p05/data/gold_check/*
+/p05/data/samples/*
+!/p05/data/samples/dev_1pct.jsonl.gz
+!/p05/data/samples/dev_1pct.manifest.json
+!/p05/data/samples/val_10pct.jsonl.gz
+!/p05/data/samples/val_10pct.manifest.json
