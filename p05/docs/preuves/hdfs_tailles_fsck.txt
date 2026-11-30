@@ -1,0 +1,26 @@
+257.7 M  257.7 M  /p05/bronze
+498.4 M  498.4 M  /p05/silver
+1.0 G    1.0 G    /p05/gold
+244.6 M  244.6 M  /p05/warehouse
+Status: HEALTHY
+ Total dirs:			90
+ Total symlinks:		0
+Replicated Blocks:
+ Total size:	2129866890 B
+ Total files:	386
+ Total blocks (validated):	376 (avg. block size 5664539 B)
+ Minimally replicated blocks:	376 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Under-erasure-coded block groups:	0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+The filesystem under path '/p05' is HEALTHY

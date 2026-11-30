@@ -1,0 +1,79 @@
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Q1|TOY_A|1|reliable|3|1|3|1.454647|4
+Q1|TOY_A|2|average|2|1|3|1.173600|4
+Q1|TOY_A|3|leaks|2|1|3|1.173600|4
+Q1|TOY_B|1|broke|2|1|3|1.173600|3
+Q1|TOY_B|2|week|2|1|3|1.173600|3
+Q1|TOY_B|3|bad|1|1|3|0.693147|3
+Q1|TOY_C|1|fit|2|1|3|1.173600|5
+Q1|TOY_C|2|fits|2|1|3|1.173600|5
+Q1|TOY_C|3|love|2|1|3|1.173600|5
+Q2|TOY_C|2023-01|1|4.000000|true|4|2.750000|true
+Q2|TOY_C|2023-02|1|5.000000|true|3|4.666667|true
+Q2|TOY_C|2023-03|2|3.500000|true|4|3.000000|true
+Q2|TOY_C|2023-04|1|5.000000|true|1|5.000000|true
+Q3|TOY_C|5|0.000000|0.200000|0.800000
+Q3|TOY_A|4|0.250000|0.250000|0.500000
+Q3|TOY_B|3|0.666667|0.000000|0.333333
+Q4S|p05.gold.product_terms|4002466502643022646|append|2026-11-29 15:22:19.662
+Q4S|p05.gold.product_terms|2813260982198866942|delete|2026-11-29 15:21:31.963
+Q4S|p05.gold.product_terms|2999292475727488760|append|2026-11-29 15:18:36.374
+Q4S|p05.gold.product_terms|5693094498571394083|delete|2026-11-29 15:18:25.511
+Q4S|p05.gold.product_terms|3649878583023411878|append|2026-11-29 15:15:41.154
+Q4S|p05.gold.product_terms|2616252203260170464|delete|2026-11-29 15:15:31.662
+Q4S|p05.gold.product_terms|2725770727237855397|append|2026-11-29 15:11:52.884
+Q4S|p05.gold.product_terms|4546897261754446300|delete|2026-11-29 15:11:45.852
+Q4H|p05.gold.product_terms|4002466502643022646|2813260982198866942|true|2026-11-29 15:22:19.662
+Q4H|p05.gold.product_terms|2813260982198866942|2999292475727488760|true|2026-11-29 15:21:31.963
+Q4H|p05.gold.product_terms|2999292475727488760|5693094498571394083|true|2026-11-29 15:18:36.374
+Q4H|p05.gold.product_terms|5693094498571394083|3649878583023411878|true|2026-11-29 15:18:25.511
+Q4H|p05.gold.product_terms|3649878583023411878|2616252203260170464|true|2026-11-29 15:15:41.154
+Q4H|p05.gold.product_terms|2616252203260170464|2725770727237855397|true|2026-11-29 15:15:31.662
+Q4H|p05.gold.product_terms|2725770727237855397|4546897261754446300|true|2026-11-29 15:11:52.884
+Q4H|p05.gold.product_terms|4546897261754446300|true|2026-11-29 15:11:45.852
+
+--- STDERR ---
+Ivy Default Cache set to: /tmp/.ivy/cache
+The jars for the packages stored in: /tmp/.ivy/jars
+org.apache.iceberg#iceberg-spark-runtime-3.5_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-32a2b30d-cc1c-4750-af52-82464f9fd0fa;1.0
+	confs: [default]
+	found org.apache.iceberg#iceberg-spark-runtime-3.5_2.12;1.6.1 in central
+downloading https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-spark-runtime-3.5_2.12/1.6.1/iceberg-spark-runtime-3.5_2.12-1.6.1.jar ...
+	[SUCCESSFUL ] org.apache.iceberg#iceberg-spark-runtime-3.5_2.12;1.6.1!iceberg-spark-runtime-3.5_2.12.jar (3178ms)
+:: resolution report :: resolve 697ms :: artifacts dl 3180ms
+	:: modules in use:
+	org.apache.iceberg#iceberg-spark-runtime-3.5_2.12;1.6.1 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   1   |   1   |   1   |   0   ||   1   |   1   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-32a2b30d-cc1c-4750-af52-82464f9fd0fa
+	confs: [default]
+	1 artifacts copied, 0 already retrieved (40844kB/49ms)
+26/11/29 21:12:52 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/29 21:12:56 WARN HiveConf: HiveConf of name hive.stats.jdbc.timeout does not exist
+26/11/29 21:12:56 WARN HiveConf: HiveConf of name hive.stats.retries.wait does not exist
+26/11/29 21:13:00 WARN ObjectStore: Version information not found in metastore. hive.metastore.schema.verification is not enabled so recording the schema version 2.3.0
+26/11/29 21:13:00 WARN ObjectStore: setMetaStoreSchemaVersion called but recording version is disabled: version = 2.3.0, comment = Set by MetaStore UNKNOWN@172.19.0.6
+26/11/29 21:13:00 WARN ObjectStore: Failed to get database default, returning NoSuchObjectException
+26/11/29 21:13:10 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/11/29 21:13:10 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/11/29 21:13:10 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/11/29 21:13:10 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/11/29 21:13:10 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/11/29 21:13:10 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/11/29 21:13:10 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/11/29 21:13:10 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/11/29 21:13:11 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/11/29 21:13:11 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/11/29 21:13:11 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/11/29 21:13:11 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/11/29 21:13:11 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/11/29 21:13:11 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/11/29 21:13:11 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/11/29 21:13:11 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.

@@ -1,0 +1,36 @@
+Found 5 items
+drwxr-xr-x   - hadoop supergroup          0 2026-11-15 13:20 /p05/bronze
+drwxr-xr-x   - hadoop supergroup          0 2026-11-29 01:44 /p05/gold
+drwxr-xr-x   - hadoop supergroup          0 2026-11-29 22:49 /p05/silver
+drwxr-xr-x   - hadoop supergroup          0 2026-11-29 22:49 /p05/tmp
+drwxr-xr-x   - spark  supergroup          0 2026-11-29 15:04 /p05/warehouse
+Found 2 items
+-rw-r--r--   1 hadoop supergroup  270209794 2026-11-15 13:18 /p05/bronze/Appliances.jsonl.gz
+-rw-r--r--   1 hadoop supergroup        689 2026-11-15 13:20 /p05/bronze/MANIFEST_download.json
+Found 4 items
+drwxr-xr-x   - hadoop supergroup          0 2026-11-15 21:23 /p05/silver/FULL
+drwxr-xr-x   - hadoop supergroup          0 2026-11-28 18:31 /p05/silver/L0
+drwxr-xr-x   - hadoop supergroup          0 2026-11-15 13:45 /p05/silver/L1
+drwxr-xr-x   - hadoop supergroup          0 2026-11-15 21:20 /p05/silver/L2
+Found 7 items
+drwxr-xr-x   - hadoop supergroup          0 2026-11-28 18:56 /p05/gold/mr1_product_tf/FULL
+drwxr-xr-x   - hadoop supergroup          0 2026-11-28 19:05 /p05/gold/mr1_product_tf/FULL_sans_combiner
+drwxr-xr-x   - hadoop supergroup          0 2026-11-28 18:31 /p05/gold/mr1_product_tf/L0
+drwxr-xr-x   - hadoop supergroup          0 2026-11-28 18:42 /p05/gold/mr1_product_tf/L1
+drwxr-xr-x   - hadoop supergroup          0 2026-11-28 18:38 /p05/gold/mr1_product_tf/L1_sans_combiner
+drwxr-xr-x   - hadoop supergroup          0 2026-11-28 18:44 /p05/gold/mr1_product_tf/L2
+drwxr-xr-x   - hadoop supergroup          0 2026-11-28 18:46 /p05/gold/mr1_product_tf/L2_sans_combiner
+Found 4 items
+drwxr-xr-x   - hadoop supergroup          0 2026-11-28 21:21 /p05/gold/mr2_tfidf/FULL
+drwxr-xr-x   - hadoop supergroup          0 2026-11-28 21:13 /p05/gold/mr2_tfidf/L0
+drwxr-xr-x   - hadoop supergroup          0 2026-11-28 21:15 /p05/gold/mr2_tfidf/L1
+drwxr-xr-x   - hadoop supergroup          0 2026-11-28 21:19 /p05/gold/mr2_tfidf/L2
+Found 8 items
+drwxr-xr-x   - hadoop supergroup          0 2026-11-29 01:54 /p05/gold/mr3_product_month/FULL
+drwxr-xr-x   - hadoop supergroup          0 2026-11-29 01:55 /p05/gold/mr3_product_month/FULL_sans_combiner
+drwxr-xr-x   - hadoop supergroup          0 2026-11-29 01:45 /p05/gold/mr3_product_month/L0
+drwxr-xr-x   - hadoop supergroup          0 2026-11-29 01:46 /p05/gold/mr3_product_month/L0_sans_combiner
+drwxr-xr-x   - hadoop supergroup          0 2026-11-29 01:48 /p05/gold/mr3_product_month/L1
+drwxr-xr-x   - hadoop supergroup          0 2026-11-29 01:49 /p05/gold/mr3_product_month/L1_sans_combiner
+drwxr-xr-x   - hadoop supergroup          0 2026-11-29 01:51 /p05/gold/mr3_product_month/L2
+drwxr-xr-x   - hadoop supergroup          0 2026-11-29 01:52 /p05/gold/mr3_product_month/L2_sans_combiner

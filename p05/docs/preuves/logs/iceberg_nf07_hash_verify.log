@@ -1,0 +1,36 @@
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+CHECK|NF07|run=FULL|silver_manifest_sha256=e5dd141fc36a42f9f2a0ff8fc128809b228081416ac2b6332375447675265966|prep_params_sha256=a716f3307e9febb0a3373de2dafb0278be82ec0cfe7d9b6bd201675185334d4b
+CHECK|NF07|run=L0|silver_manifest_sha256=07fc91432a0bc186eb7b8935a15e902185d45655f590dd9b814181bc7b041850|prep_params_sha256=a716f3307e9febb0a3373de2dafb0278be82ec0cfe7d9b6bd201675185334d4b
+CHECK|NF07|run=L1|silver_manifest_sha256=3d0603c64b3f69582cd6c4f9ef9264e348bee9bd16fe2cf6845a79e5f6aaf9e0|prep_params_sha256=a716f3307e9febb0a3373de2dafb0278be82ec0cfe7d9b6bd201675185334d4b
+CHECK|NF07|run=L2|silver_manifest_sha256=3e7a8ab1b2fec34c26656d891ec88e995d86a5d714cd046d9fb51f41ded0409c|prep_params_sha256=a716f3307e9febb0a3373de2dafb0278be82ec0cfe7d9b6bd201675185334d4b
+NULL
+
+--- STDERR ---
+Ivy Default Cache set to: /tmp/.ivy/cache
+The jars for the packages stored in: /tmp/.ivy/jars
+org.apache.iceberg#iceberg-spark-runtime-3.5_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-e5979c22-a86b-4637-a5e9-6c708fa41a5b;1.0
+	confs: [default]
+	found org.apache.iceberg#iceberg-spark-runtime-3.5_2.12;1.6.1 in central
+downloading https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-spark-runtime-3.5_2.12/1.6.1/iceberg-spark-runtime-3.5_2.12-1.6.1.jar ...
+	[SUCCESSFUL ] org.apache.iceberg#iceberg-spark-runtime-3.5_2.12;1.6.1!iceberg-spark-runtime-3.5_2.12.jar (2728ms)
+:: resolution report :: resolve 520ms :: artifacts dl 2730ms
+	:: modules in use:
+	org.apache.iceberg#iceberg-spark-runtime-3.5_2.12;1.6.1 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   1   |   1   |   1   |   0   ||   1   |   1   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-e5979c22-a86b-4637-a5e9-6c708fa41a5b
+	confs: [default]
+	1 artifacts copied, 0 already retrieved (40844kB/316ms)
+26/11/29 22:10:47 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/29 22:10:50 WARN HiveConf: HiveConf of name hive.stats.jdbc.timeout does not exist
+26/11/29 22:10:50 WARN HiveConf: HiveConf of name hive.stats.retries.wait does not exist
+26/11/29 22:10:54 WARN ObjectStore: Version information not found in metastore. hive.metastore.schema.verification is not enabled so recording the schema version 2.3.0
+26/11/29 22:10:54 WARN ObjectStore: setMetaStoreSchemaVersion called but recording version is disabled: version = 2.3.0, comment = Set by MetaStore UNKNOWN@172.19.0.6
+26/11/29 22:10:54 WARN ObjectStore: Failed to get database default, returning NoSuchObjectException
